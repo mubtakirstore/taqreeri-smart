@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#38265b"><title>تقريري الذكي - مكتبة البنود</title>
+<style>
+:root{--p:#39265d;--p2:#6a4d91;--gold:#c6a15b;--bg:#f6f3f8;--ink:#292338;--muted:#766f80;--line:#e7e0ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:10px 13px;background:var(--p);color:white;font-weight:700;cursor:pointer}button.alt{background:#f1edf6;color:var(--p);border:1px solid var(--line)}button.gold{background:var(--gold);color:#302344}button.remove{background:#fff0f0;color:#a13c48}
+.wrap{max-width:1120px;margin:auto;padding:14px}header{background:linear-gradient(120deg,#30204f,#624889);color:white;padding:20px;border-radius:17px;margin-bottom:14px}header h1{margin:0 0 6px;font-size:24px}header p{margin:0;color:#e8e0ef;font-size:13px;line-height:1.8}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:14px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px;box-shadow:0 7px 22px #30204f08}h2{font-size:18px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);line-height:1.8}
+input,select,textarea{width:100%;border:1px solid #ddd5e5;border-radius:9px;padding:10px;background:white;color:var(--ink);min-width:0}.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:12px;font-weight:bold;color:#5b5267}.row{display:flex;gap:7px}.row input{flex:1}.catalog{display:grid;gap:7px;margin-top:12px}.catalogItem{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff}.catalogItem span{font-size:13px;font-weight:700;flex:1}.catalogItem button{padding:7px 10px;font-size:12px}.selectedList{display:grid;gap:7px;margin-top:10px}.selectedItem{display:flex;align-items:center;gap:7px;padding:9px;border:1px solid var(--line);border-radius:10px}.selectedItem b{font-size:13px;flex:1}.selectedItem button{padding:7px 9px;font-size:11px}.selectedItem.active{border-color:var(--gold);background:#fffdf7}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}.report{background:#fffefa;border:1px solid #e8dfcf;border-radius:12px;padding:16px;margin-top:12px}.reportHead{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:10px}.reportHead h2{color:var(--p);font-size:21px}.report table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}.report th,.report td{border:1px solid #ded6e5;padding:8px;text-align:right;vertical-align:top}.report th{background:#f2edf7;color:var(--p)}.empty{padding:15px;text-align:center;color:var(--muted);font-size:12px}.qrwrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.qrbox{background:white;border:1px solid var(--line);padding:5px;min-width:92px;min-height:92px}.taskreport{border:1px solid var(--line);padding:12px;border-radius:10px;margin-top:10px}.taskreport h3{font-size:15px;color:var(--p);margin:0 0 8px}
+@media(max-width:760px){.wrap{padding:9px}.layout{grid-template-columns:1fr}header{padding:16px}header h1{font-size:21px}.grid2{grid-template-columns:1fr}}
+@media print{body{background:white}.wrap{padding:0}header,.no-print,.editor{display:none!important}.layout{display:block}.panel{border:0;box-shadow:none;padding:0}.report{border:0;padding:0}body.print-index #singlePanel{display:none!important}body.print-single .layout>aside,body.print-single main>section:not(#singlePanel){display:none!important}body.print-single #singlePanel{display:block!important}}
+</style></head>
+<body><div class="wrap">
+<header><h1>✦ تقريري الذكي</h1><p>منصة مهنية لإعداد التقارير وتوثيق الأعمال والإنجازات، وتنظيم بيانات التنفيذ والشواهد ضمن تقرير موحد قابل للطباعة.</p></header>
+<div class="layout">
+<aside class="no-print">
+ <section class="panel">
+  <h2>إعداد التقرير العام</h2>
+  <div class="field"><label>اسم التقرير</label><input id="reportName" value="التقرير العام"></div>
+  <div class="field"><label>الفترة</label><select id="periodType"><option>أسبوعي</option><option selected>شهري</option><option>فترة مخصصة</option></select></div>
+  <div class="grid2"><div class="field"><label>من</label><input id="fromDate" type="date"></div><div class="field"><label>إلى</label><input id="toDate" type="date"></div></div>
+  <div class="field"><label>وصف المدة</label><input id="periodText" placeholder="مثال: الأسبوع الأول من شهر ..."></div>
+  <div class="grid2"><div class="field"><label>مسمى حقل الحصة / الوقت</label><input id="slotLabel" value="الحصة / الوقت"></div><div class="field"><label>مسمى حقل العنوان</label><input id="titleLabel" value="عنوان البند"></div></div>
+  <button id="saveSettings">حفظ الإعدادات</button>
+ </section>
+ <section class="panel">
+  <h2>مكتبة البنود الجاهزة</h2><div class="hint">هذه قائمة ثابتة للاختيار منها. اضغطي «+ إضافة» بجانب البند الذي تريدين إدراجه في فهرسك.</div>
+  <div id="catalog" class="catalog"></div>
+  <div class="field" style="margin-top:14px"><label>إضافة بند جديد إلى المكتبة</label><div class="row"><input id="customName" placeholder="اكتبي اسم البند"><button id="addCustom">+ إضافة</button></div></div>
+ </section>
+ <section class="panel">
+  <h2>بنود التقرير</h2><div class="hint">البنود التي اخترتها ستظهر هنا وفي الفهرس القابل للطباعة.</div>
+  <div id="selectedList" class="selectedList"></div>
+  <div class="actions"><button class="alt" id="printIndex">طباعة فهرس التقرير</button></div>
+ </section>
+</aside>
+<main>
+ <section class="panel editor">
+  <h2 id="editorTitle">تفاصيل البند</h2><p class="hint" id="editorHint">اختاري بندًا من المكتبة أو أضيفي بندًا جديدًا، ثم وثّقي بيانات الإنجاز وتفاصيل التنفيذ والشواهد.</p>
+  <div id="editorFields" class="hidden">
+   <div class="grid2">
+    <div class="field"><label id="titleLabelView">اسم الإنجاز / عنوانه</label><input id="taskTitle" placeholder="اكتبي اسم الإنجاز أو عنوان العمل"></div>
+    <div class="field"><label id="slotLabelView">وقت التنفيذ</label><input id="taskSlot" placeholder="الوقت أو الفترة أو الحصة"></div>
+    <div class="field"><label>التاريخ</label><input id="taskDate" type="date"></div>
+    <div class="field"><label>مكان التنفيذ</label><input id="taskPlace" placeholder="حددي مكان التنفيذ"></div>
+   </div>
+   <div class="field"><label>وصف الإنجاز وتفاصيل التنفيذ</label><textarea id="taskNotes" rows="4" placeholder="وضحي ما تم تنفيذه، وآلية العمل، والفئة المستفيدة، وأبرز التفاصيل."></textarea></div>
+   <div class="field"><label>الأثر والنتائج والمخرجات</label><textarea id="taskImpact" rows="3" placeholder="سجلي النتائج الفعلية، والأثر المتحقق، والمخرجات أو التوصيات."></textarea></div>
+   <div class="field"><label>رابط الشواهد (اختياري)</label><input id="taskUrl" type="url" placeholder="الصق رابط الشواهد هنا (اختياري)"></div>
+   <div class="field"><label>إرفاق صور الشواهد (يمكن اختيار أكثر من صورة)</label><input id="taskImages" type="file" accept="image/*" multiple><div class="hint">ستظهر الصور المرفقة ضمن التقرير التفصيلي وفهرس التقرير.</div><div id="imagePreview" class="qrwrap"></div></div>
+   <div class="actions"><button id="saveTask">حفظ بيانات البند</button><button class="gold" id="makeTaskReport">إنشاء تقرير البند</button></div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>معاينة فهرس تقرير البنود</h2><div id="indexPreview" class="report"></div>
+  <div class="actions no-print"><button id="printFull">طباعة التقرير مع رموز QR</button></div>
+ </section>
+ <section class="panel hidden" id="singlePanel"><h2>التقرير المستقل للبند</h2><div id="singlePreview" class="report"></div><div class="actions no-print"><button id="printSingle">طباعة تقرير البند</button></div></section>
+</main></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const KEY='taqreeri_catalog_v4';
+const builtins=['الاحتياط','النشاط','المناوبة','الإذاعة المدرسية','المجتمع المهني','زيارة صفية','ورشة تدريبية','دورة تدريبية','درس تطبيقي','اجتماع','إعداد اختبار','متابعة الطالبات','التواصل مع أولياء الأمور','تنفيذ مبادرة','إعداد وسيلة تعليمية'];
+let state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){state=null}
+if(!state||!Array.isArray(state.catalog)||!Array.isArray(state.tasks))state={settings:{},catalog:[...builtins],tasks:[]};
+state.settings={reportName:'التقرير العام',periodType:'شهري',periodText:'',fromDate:'',toDate:'',slotLabel:'الحصة / الوقت',titleLabel:'عنوان البند',...(state.settings||{})};
+if(state.settings.reportName==='تقرير البنود')state.settings.reportName='التقرير العام';
+let activeId=null;
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function initSettings(){Object.keys(state.settings).forEach(k=>{if($(k))$(k).value=state.settings[k]});updateLabels()}
+function readSettings(){Object.keys(state.settings).forEach(k=>{if($(k))state.settings[k]=$(k).value.trim()});updateLabels();save()}
+function updateLabels(){$('slotLabelView').textContent=$('slotLabel').value||'الحصة / الوقت';$('titleLabelView').textContent=$('titleLabel').value||'عنوان البند'}
+function renderCatalog(){
+ $('catalog').innerHTML=state.catalog.map((name,i)=>`<div class="catalogItem"><span>${esc(name)}</span><button onclick="addToIndex(${i})">+ إضافة</button></div>`).join('')||'<div class="empty">لا توجد بنود في المكتبة.</div>';
+}
+function renderSelected(){
+ $('selectedList').innerHTML=state.tasks.map(t=>`<div class="selectedItem ${t.id===activeId?'active':''}"><b>${esc(t.name)}</b><button class="alt" onclick="openTask('${t.id}')">فتح</button><button class="remove" onclick="removeTask('${t.id}')">حذف</button></div>`).join('')||'<div class="empty">لم تختاري بنود بعد. اختاري من المكتبة أعلاه.</div>';
+}
+function renderIndex(){
+ let s=state.settings;
+ let rows=state.tasks.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.name)}</td><td>${esc(t.title||'—')}</td><td>${esc(t.slot||'—')}</td><td>${esc(t.date||'—')}</td><td>${esc(t.place||'—')}</td><td>${t.url?`<a href="${esc(t.url)}" target="_blank">${esc(t.url)}</a>`:'—'}</td></tr>`).join('');
+ $('indexPreview').innerHTML=`<div class="reportHead"><h2>${esc(s.reportName||'التقرير العام')}</h2><div>${esc(s.periodType||'شهري')} ${esc(s.periodText||'')} ${s.fromDate?' | من '+esc(s.fromDate):''} ${s.toDate?' | إلى '+esc(s.toDate):''}</div></div><table><thead><tr><th>#</th><th>البند</th><th>${esc(s.titleLabel||'عنوان البند')}</th><th>${esc(s.slotLabel||'الحصة / الوقت')}</th><th>التاريخ</th><th>المكان</th><th>الرابط</th></tr></thead><tbody>${rows||'<tr><td colspan="7">لم تتم إضافة بنود إلى الفهرس بعد.</td></tr>'}</tbody></table><div id="indexQrArea"></div>${state.tasks.map(t=>`<div class="taskreport"><h3>${esc(t.title||t.name)}</h3><p><b>نوع العمل:</b> ${esc(t.name)}<br><b>تفاصيل التنفيذ:</b> ${esc(t.notes||"—")}<br><b>الأثر والنتائج:</b> ${esc(t.impact||"—")}</p>${(t.images||[]).map(src=>`<img src="${src}" alt="شاهد" style="max-width:150px;max-height:150px;object-fit:contain;margin:5px">`).join("")}</div>`).join("")}`;
+ const area=$('indexQrArea');
+ state.tasks.filter(t=>t.url).forEach(t=>{let box=document.createElement('div');box.className='taskreport';box.innerHTML='<b>'+esc(t.name)+'</b><div class="qrwrap"><span class="hint">رمز QR للرابط:</span></div>';area.appendChild(box);addQr(box.querySelector('.qrwrap'),t.url)});
+}
+function renderAll(){renderCatalog();renderSelected();renderIndex()}
+function addQr(el,url){if(window.QRCode){let q=document.createElement('div');q.className='qrbox';el.appendChild(q);new QRCode(q,{text:url,width:88,height:88})}let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=url;a.style.cssText='font-size:11px;overflow-wrap:anywhere';el.appendChild(a)}
+function addToIndex(i){let name=state.catalog[i];if(state.tasks.some(t=>t.name===name)){alert('هذا البند موجود بالفعل في الفهرس.');return}let t={id:'m'+Date.now()+Math.random().toString(16).slice(2),name,title:'',slot:'',date:'',place:'',notes:'',impact:'',url:'',images:[]};state.tasks.push(t);activeId=t.id;save();openTask(t.id)}
+function openTask(id){let t=state.tasks.find(x=>x.id===id);if(!t)return;activeId=id;$('editorTitle').textContent='تفاصيل: '+t.name;$('editorHint').textContent='أدخلي البيانات المتاحة فقط. يمكنك ترك أي خانة غير لازمة فارغة.';$('editorFields').classList.remove('hidden');$('taskTitle').value=t.title;$('taskSlot').value=t.slot;$('taskDate').value=t.date;$('taskPlace').value=t.place;$('taskNotes').value=t.notes;$('taskImpact').value=t.impact||'';$('taskUrl').value=t.url;showAttachedImages(t);renderSelected()}
+function collect(){let t=state.tasks.find(x=>x.id===activeId);if(!t)return null;const enteredUrl=$('taskUrl').value.trim();if(enteredUrl&&!/^https?:\/\//i.test(enteredUrl)){alert('رابط الشواهد يجب أن يبدأ بـ https:// أو http://');return null}Object.assign(t,{title:$('taskTitle').value.trim(),slot:$('taskSlot').value.trim(),date:$('taskDate').value,place:$('taskPlace').value.trim(),notes:$('taskNotes').value.trim(),impact:$('taskImpact').value.trim(),url:$('taskUrl').value.trim()});save();return t}
+function removeTask(id){state.tasks=state.tasks.filter(t=>t.id!==id);if(activeId===id){activeId=null;$('editorFields').classList.add('hidden');$('editorTitle').textContent='تفاصيل البند'}save()}
+function singleReport(t){$('singlePanel').classList.remove('hidden');$('singlePreview').innerHTML=`<div class="reportHead"><h2>${esc(t.title||t.name)}</h2><div>تقرير تفصيلي ضمن ${esc(state.settings.reportName)}</div></div><div class="taskreport"><b>البيانات</b><p>البند: ${esc(t.name)}<br>${esc(state.settings.slotLabel)}: ${esc(t.slot||'لم يحدد')}<br>التاريخ: ${esc(t.date||'لم يحدد')}<br>المكان: ${esc(t.place||'لم يحدد')}</p></div><div class="taskreport"><h3>وصف الإنجاز وتفاصيل التنفيذ</h3><p>${esc(t.notes||'—')}</p></div><div class="taskreport"><h3>الأثر والنتائج والمخرجات</h3><p>${esc(t.impact||'—')}</p></div>${t.url?'<div class="taskreport"><h3>الرابط ورمز QR</h3><div id="singleQr" class="qrwrap"></div></div>':''}`;if(t.url)addQr($('singleQr'),t.url);if(t.images&&t.images.length){let wrap=document.createElement('div');wrap.className='taskreport';wrap.innerHTML='<h3>الشواهد المصورة</h3>'+t.images.map(src=>`<img src="${src}" alt="شاهد" style="max-width:150px;max-height:150px;object-fit:contain;margin:5px">`).join('');$('singlePreview').appendChild(wrap)}}
+$('saveSettings').onclick=readSettings;$('slotLabel').oninput=updateLabels;$('titleLabel').oninput=updateLabels;
+$('addCustom').onclick=()=>{let n=$('customName').value.trim();if(!n)return alert('اكتبي اسم البند أولًا');if(!state.catalog.includes(n))state.catalog.push(n);$('customName').value='';save()};
+$('customName').onkeydown=e=>{if(e.key==='Enter')$('addCustom').click()};
+$('saveTask').onclick=()=>{if(collect())alert('تم حفظ البند في فهرسك')};
+$('makeTaskReport').onclick=()=>{let t=collect();if(t){singleReport(t);$('singlePanel').scrollIntoView({behavior:'smooth'})}};
+function printReport(kind){document.body.classList.remove('print-index','print-single');document.body.classList.add(kind==='single'?'print-single':'print-index');window.print()}window.addEventListener('afterprint',()=>document.body.classList.remove('print-index','print-single'));$('printIndex').onclick=()=>printReport('index');$('printFull').onclick=()=>printReport('index');$('printSingle').onclick=()=>printReport('single');
+
+function showAttachedImages(task){
+ const box=document.getElementById('imagePreview'); if(!box)return; box.innerHTML='';
+ (task.images||[]).forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='شاهد مرفق';im.style.cssText='width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid #ddd';box.appendChild(im)});
+}
+function readCompressedImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=reject;
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=reject;
+   img.onload=()=>{
+    const maxSide=1400, scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/jpeg',0.78));
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+document.getElementById('taskImages').addEventListener('change',async e=>{
+ const task=state.tasks.find(x=>x.id===activeId);
+ if(!task){alert('اختاري بندًا أولًا قبل إرفاق الصور.');e.target.value='';return}
+ const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));
+ if(files.length>10){alert('يمكن إرفاق 10 صور كحد أقصى في كل مرة.');e.target.value='';return}
+ try{
+  const imgs=await Promise.all(files.map(readCompressedImage));
+  task.images=[...(task.images||[]),...imgs];
+  localStorage.setItem(KEY,JSON.stringify(state));
+  showAttachedImages(task);
+  renderAll();
+ }catch(err){alert('تعذر حفظ الصور. قد تكون مساحة التخزين في المتصفح غير كافية؛ جرّبي صورًا أقل أو أصغر حجمًا.')}
+ e.target.value='';
+});
+
+initSettings();renderAll();
+</script></body></html>
